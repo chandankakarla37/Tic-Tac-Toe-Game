@@ -1,11 +1,8 @@
 package tictactoe;
 
 public class TicTacToe {
-    public static boolean isValidMove(char[][] board, int row, int col) {
-        if (row >= 0 && row < 3 && col >= 0 && col < 3 && board[row][col] == '-') {
-            return true;
-        }
-        return false;
+    public static void updateBoard(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 
     public static void main(String[] args) {
@@ -17,8 +14,15 @@ public class TicTacToe {
 
         int row = 1;
         int col = 1;
+        char symbol = 'X';
 
-        boolean result = isValidMove(board, row, col);
-        System.out.println(result);
+        updateBoard(board, row, col, symbol);
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
 }

@@ -1,17 +1,16 @@
 package tictactoe;
 
-import java.util.Scanner;
-
 public class TicTacToe {
-    public static int getUserInput() {
-        Scanner sc = new Scanner(System.in);
-        int slot = sc.nextInt();
-        return slot;
+    public static int[] getPosition(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+        return new int[]{row, col};
     }
 
     public static void main(String[] args) {
-        System.out.print("Enter slot (1-9): ");
-        int position = getUserInput();
-        System.out.println("You selected: " + position);
+        int slot = 5;
+        int[] position = getPosition(slot);
+        System.out.println("Row: " + position[0]);
+        System.out.println("Column: " + position[1]);
     }
 }

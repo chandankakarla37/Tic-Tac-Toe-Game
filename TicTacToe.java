@@ -1,20 +1,28 @@
 package tictactoe;
+import java.util.Random;
 
 public class TicTacToe {
     public static void main(String[] args) {
-        char[][] board = new char[3][3];
+        String currentPlayer;
+        char playerSymbol;
+        char computerSymbol;
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
+        Random random = new Random();
+        int toss = random.nextInt(2);
+
+        if (toss == 0) {
+            currentPlayer = "Player";
+            playerSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+            currentPlayer = "Computer";
+            playerSymbol = 'O';
+            computerSymbol = 'X';
         }
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        System.out.println("Toss Result:");
+        System.out.println(currentPlayer + " starts first");
+        System.out.println("Player Symbol: " + playerSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
     }
 }

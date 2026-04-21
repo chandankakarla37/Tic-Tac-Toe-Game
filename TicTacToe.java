@@ -1,28 +1,17 @@
 package tictactoe;
 
+import java.util.Scanner;
+
 public class TicTacToe {
-    public static void updateBoard(char[][] board, int row, int col, char symbol) {
-        board[row][col] = symbol;
+    public static int getUserInput() {
+        Scanner sc = new Scanner(System.in);
+        int slot = sc.nextInt();
+        return slot;
     }
 
     public static void main(String[] args) {
-        char[][] board = {
-            {'-', '-', '-'},
-            {'-', '-', '-'},
-            {'-', '-', '-'}
-        };
-
-        int row = 1;
-        int col = 1;
-        char symbol = 'X';
-
-        updateBoard(board, row, col, symbol);
-
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        System.out.print("Enter slot (1-9): ");
+        int position = getUserInput();
+        System.out.println("You selected: " + position);
     }
 }
